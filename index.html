@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttarakhand Tourism · Surveillance</title>
+    <!-- Fonts & Icons (same as original) -->
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .official-nav { background: #0b3d91; border-bottom: 4px solid #ff9933; }
+        .accent-bar { width: 4px; height: 100%; position: absolute; left: 0; top: 0; }
+        .govt-footer { background: #062a66; }
+        .cam-card { transition: all 0.2s ease; }
+        .cam-card:hover { transform: translateY(-4px); box-shadow: 0 20px 30px -10px rgba(11, 61, 145, 0.2); }
+        .cam-button { transition: all 0.2s; }
+        .live-badge {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ef4444;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } }
+        /* subtle image styling */
+        .cam-thumb-img { object-fit: cover; width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- TOP NAVIGATION (identical) -->
+    <header class="official-nav text-white sticky top-0 z-50">
+        <div class="flex justify-between items-center px-6 h-20">
+            <div class="flex items-center gap-4">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="h-12 brightness-0 invert" alt="Emblem">
+                <div class="h-10 w-px bg-white/20"></div>
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-widest opacity-80">Government of Uttarakhand</div>
+                    <div class="text-xl font-black tracking-tight">Tourism Command Center</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-xs opacity-80">Command Node: Dehradun HQ</div>
+                    <div class="text-sm font-bold">Admin Official</div>
+                </div>
+                <div class="relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-0 right-0 h-2 w-2 bg-[#ff9933] rounded-full"></span>
+                </div>
+                <div class="h-10 w-10 bg-[#ff9933] rounded-full flex items-center justify-center text-[#0b3d91] font-bold">
+                    UK
+                </div>
+                <a href="/logout" class="ml-4 px-4 py-2 bg-white/10 rounded-lg text-sm hover:bg-white/20 transition-colors">
+                    <span class="material-symbols-outlined text-sm align-middle">logout</span> Logout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR + MAIN LAYOUT -->
+    <div class="flex">
+        <!-- SIDE NAVIGATION (identical, but Surveillance active) -->
+        <aside class="w-64 bg-white border-r border-slate-200 fixed left-0 top-20 bottom-0 overflow-y-auto">
+            <nav class="p-4 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span class="material-symbols-outlined">dashboard</span> Overview
+                </a>
+                <!-- Active state on Surveillance -->
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-[#0b3d91]/5 text-[#0b3d91] border-r-4 border-[#0b3d91] font-bold">
+                    <span class="material-symbols-outlined">videocam</span> Surveillance
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span class="material-symbols-outlined">warning</span> Incident Risk
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span class="material-symbols-outlined">notifications_active</span> Alerts Console
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                    <span class="material-symbols-outlined">cloud</span> Meteorological
+                </a>
+            </nav>
+            <div class="absolute bottom-4 left-4 right-4">
+                <button class="w-full bg-[#0b3d91] text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-[#062a66] transition-colors">
+                    <span class="material-symbols-outlined text-sm">download</span> GENERATE REPORT
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT (Surveillance page) -->
+        <main class="flex-1 ml-64 p-8">
+
+            <!-- Header with location (same pattern) -->
+            <section class="mb-8 flex justify-between items-end">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="h-1 w-8 bg-[#ff9933] rounded-full"></span>
+                        <span class="text-xs font-bold text-[#ff9933] uppercase tracking-widest">Surveillance · Live CCTV</span>
+                    </div>
+                    <h1 class="text-3xl font-black text-[#0b3d91]">Camera Access Panel</h1>
+                    <p class="text-slate-500 mt-1">Monitor entry & exit points in real time</p>
+                </div>
+                <div class="relative min-w-[300px]">
+                    <select id="locationSelector" class="w-full bg-white border border-slate-300 focus:border-[#0b3d91] focus:ring-0 py-3 px-4 rounded-lg appearance-none cursor-pointer font-bold text-[#0b3d91]">
+                        <option value="Kedarnath">Kedarnath Shrine Area</option>
+                        <option value="Badrinath">Badrinath Temple Complex</option>
+                        <option value="Auli">Auli Ski Resort</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#0b3d91]">expand_more</span>
+                </div>
+            </section>
+
+            <!-- TWO MAIN BUTTON CARDS: ENTRY CAM / EXIT CAM with updated links -->
+            <div class="grid grid-cols-2 gap-8 mb-10">
+                <!-- ENTRY CAM CARD (checkIn link) -->
+                <div class="cam-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-lg relative group">
+                    <!-- decorative accent -->
+                    <div class="absolute top-0 left-0 w-2 h-full bg-green-600"></div>
+                    <div class="p-8 pl-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-green-700 uppercase tracking-widest bg-green-50 px-3 py-1 rounded-full">primary feed</span>
+                                <h2 class="text-3xl font-black text-[#0b3d91] mt-3 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-4xl text-green-600">login</span>
+                                    Entry Cam Access
+                                </h2>
+                            </div>
+                            <span class="flex items-center text-xs font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><span class="live-badge"></span> LIVE</span>
+                        </div>
+                        <p class="text-slate-500 mb-8">View real‑time entry gate feeds, pedestrian flow, and vehicle registration points. Authorised personnel only.</p>
+                        
+                        <!-- ENTRY BUTTON: direct link to checkIn.html (opens in new tab as external site) -->
+                        <a href="https://coderpranjal09.github.io/Tourist-Server/checkIn.html" target="_blank" rel="noopener noreferrer"
+                           class="cam-button w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-md hover:shadow-xl transition-all text-lg">
+                            <span class="material-symbols-outlined">videocam</span>
+                            Launch Entry Cam
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+
+                        <!-- additional micro info -->
+                        <div class="mt-6 flex items-center gap-4 text-sm text-slate-400 border-t border-slate-100 pt-5">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">hdr_weak</span> 4 cameras</span>
+                            <span class="w-px h-4 bg-slate-200"></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">pace</span> 30 fps</span>
+                        </div>
+                    </div>
+                    <!-- subtle background pattern -->
+                    <div class="absolute bottom-0 right-0 opacity-5 pointer-events-none">
+                        <span class="material-symbols-outlined text-9xl">visibility</span>
+                    </div>
+                </div>
+
+                <!-- EXIT CAM CARD (checkOut link) -->
+                <div class="cam-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-lg relative group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-orange-600"></div>
+                    <div class="p-8 pl-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span class="text-xs font-bold text-orange-700 uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full">secondary feed</span>
+                                <h2 class="text-3xl font-black text-[#0b3d91] mt-3 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-4xl text-orange-600">logout</span>
+                                    Exit Cam Access
+                                </h2>
+                            </div>
+                            <span class="flex items-center text-xs font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full"><span class="live-badge"></span> LIVE</span>
+                        </div>
+                        <p class="text-slate-500 mb-8">Monitor exit gates, outbound traffic, and e‑passenger validation. Integrated with crowd dispersal analytics.</p>
+
+                        <!-- EXIT BUTTON: direct link to checkOut.html (opens in new tab) -->
+                        <a href="https://coderpranjal09.github.io/Tourist-Server/checkOut.html" target="_blank" rel="noopener noreferrer"
+                           class="cam-button w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-md hover:shadow-xl transition-all text-lg">
+                            <span class="material-symbols-outlined">videocam</span>
+                            Launch Exit Cam
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+
+                        <div class="mt-6 flex items-center gap-4 text-sm text-slate-400 border-t border-slate-100 pt-5">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">hdr_weak</span> 3 cameras</span>
+                            <span class="w-px h-4 bg-slate-200"></span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">motion_sensor</span> motion detection</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 right-0 opacity-5 pointer-events-none">
+                        <span class="material-symbols-outlined text-9xl">exit_to_app</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADDITIONAL SURVEILLANCE INSIGHTS (extra content) -->
+            <div class="grid grid-cols-3 gap-6 mb-8">
+                <!-- snapshot 1: camera health -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-start gap-4">
+                    <div class="bg-blue-50 p-3 rounded-full">
+                        <span class="material-symbols-outlined text-[#0b3d91]">security</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">system health</div>
+                        <div class="text-xl font-black text-[#0b3d91]">98% uptime</div>
+                        <div class="text-xs text-slate-500 mt-1">all 12 cameras online</div>
+                    </div>
+                </div>
+                <!-- snapshot 2: active recordings -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-start gap-4">
+                    <div class="bg-indigo-50 p-3 rounded-full">
+                        <span class="material-symbols-outlined text-indigo-700">capture</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">recordings</div>
+                        <div class="text-xl font-black text-[#0b3d91]">2.4 TB</div>
+                        <div class="text-xs text-slate-500 mt-1">last 7 days stored</div>
+                    </div>
+                </div>
+                <!-- snapshot 3: flagged events (integration with risk) -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-start gap-4">
+                    <div class="bg-amber-50 p-3 rounded-full">
+                        <span class="material-symbols-outlined text-amber-600">priority_high</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">today's flags</div>
+                        <div class="text-xl font-black text-[#0b3d91]">2</div>
+                        <div class="text-xs text-slate-500 mt-1">both reviewed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT CCTV THUMBNAILS / GRID (now with sample placeholder images) -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-sm font-black text-[#0b3d91] uppercase tracking-widest flex items-center gap-2">
+                        <span class="material-symbols-outlined">live_tv</span> live thumbnails (entry/exit)
+                    </h3>
+                    <span class="text-xs bg-slate-100 px-3 py-1 rounded-full font-bold">refresh every 3s</span>
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <!-- camera tiles with sample placeholder images from placeholder images (Kedarnath / tourism related) 
+                         using placeholder images via picsum with tourism related ids, but also we can use actual tourism related unsplash.
+                         To stay consistent and safe we use placeholder images that look like CCTV stills via filter & overlay -->
+                    <div class="aspect-video bg-slate-800 rounded-lg relative overflow-hidden border-2 border-slate-300 hover:border-[#0b3d91] transition-colors cursor-pointer group">
+                        <img src="https://images.pexels.com/photos/3998360/pexels-photo-3998360.jpeg?auto=compress&cs=tinysrgb&w=300" 
+                             alt="Entry cam feed sample" 
+                             class="cam-thumb-img w-full h-full object-cover opacity-90 group-hover:opacity-100 transition" />
+                        <div class="absolute bottom-1 left-2 text-white text-xs font-bold bg-black/70 px-1.5 py-0.5 rounded flex items-center gap-1">
+                            <span class="live-badge w-2 h-2"></span> ENT-01
+                        </div>
+                        <div class="absolute top-1 right-2 text-[10px] bg-black/60 text-white px-1 rounded">LIVE</div>
+                    </div>
+                    <div class="aspect-video bg-slate-800 rounded-lg relative overflow-hidden border-2 border-slate-300 hover:border-[#0b3d91] transition-colors cursor-pointer group">
+                        <img src="https://images.pexels.com/photos/4381392/pexels-photo-4381392.jpeg?auto=compress&cs=tinysrgb&w=300" 
+                             alt="Entry cam feed sample" 
+                             class="cam-thumb-img w-full h-full object-cover opacity-90 group-hover:opacity-100" />
+                        <div class="absolute bottom-1 left-2 text-white text-xs font-bold bg-black/70 px-1.5 py-0.5 rounded flex items-center gap-1">
+                            <span class="live-badge w-2 h-2"></span> ENT-02
+                        </div>
+                        <div class="absolute top-1 right-2 text-[10px] bg-black/60 text-white px-1 rounded">LIVE</div>
+                    </div>
+                    <div class="aspect-video bg-slate-800 rounded-lg relative overflow-hidden border-2 border-slate-300 hover:border-[#0b3d91] transition-colors cursor-pointer group">
+                        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=300" 
+                             alt="Exit cam feed sample" 
+                             class="cam-thumb-img w-full h-full object-cover opacity-90 group-hover:opacity-100" />
+                        <div class="absolute bottom-1 left-2 text-white text-xs font-bold bg-black/70 px-1.5 py-0.5 rounded flex items-center gap-1">
+                            <span class="live-badge w-2 h-2"></span> EXT-01
+                        </div>
+                        <div class="absolute top-1 right-2 text-[10px] bg-black/60 text-white px-1 rounded">LIVE</div>
+                    </div>
+                    <div class="aspect-video bg-slate-800 rounded-lg relative overflow-hidden border-2 border-slate-300 hover:border-[#0b3d91] transition-colors cursor-pointer group">
+                        <img src="https://images.pexels.com/photos/3015997/pexels-photo-3015997.jpeg?auto=compress&cs=tinysrgb&w=300" 
+                             alt="Exit cam feed sample" 
+                             class="cam-thumb-img w-full h-full object-cover opacity-90 group-hover:opacity-100" />
+                        <div class="absolute bottom-1 left-2 text-white text-xs font-bold bg-black/70 px-1.5 py-0.5 rounded flex items-center gap-1">
+                            <span class="live-badge w-2 h-2"></span> EXT-02
+                        </div>
+                        <div class="absolute top-1 right-2 text-[10px] bg-black/60 text-white px-1 rounded">LIVE</div>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-between text-xs text-slate-400">
+                    <span>📍 Kedarnath entry/exit zones</span>
+                    <span>🔄 live snapshots every 2s</span>
+                </div>
+            </div>
+
+            <!-- optional note: archive / access logs (keeps with admin theme) -->
+            <div class="mt-8 text-right text-xs text-slate-400 border-t border-slate-200 pt-5">
+                <span class="material-symbols-outlined text-sm align-middle">verified</span> All feeds are encrypted and logged. Access strictly for authorised personnel.
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER (same) -->
+    <footer class="govt-footer text-white ml-64">
+        <div class="py-8 px-8">
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-widest opacity-60">Government of Uttarakhand</div>
+                    <div class="text-lg font-black">Tourism Development Board</div>
+                </div>
+                <div class="text-xs font-bold opacity-60">
+                    © 2026 All rights reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- simple script to keep the location selector interactive -->
+    <script>
+        document.getElementById('locationSelector')?.addEventListener('change', function(e) {
+            console.log('📍 Surveillance view switched to:', e.target.value);
+            // Optionally update thumbnails or location label – but not required for demo
+        });
+    </script>
+</body>
+</html>
